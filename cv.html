@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azizou DJOBO — Développeur Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8e8f0;
+    --muted: #d1d1d1;
+    --border: rgba(255,255,255,0.07);
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    mix-blend-mode: screen;
+  }
+  .cursor-follower {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(0,229,255,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, opacity 0.35s;
+    mix-blend-mode: screen;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    letter-spacing: 0.09em;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #fff; transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(0,229,255,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 30% 80%, rgba(124,58,237,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-name .line2 {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+    position: relative;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    letter-spacing: 0.09em;
+    text-decoration: none;
+    font-weight: 400;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,229,255,0.3); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    letter-spacing: 0.09em;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 0.9rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* Hero right - photo */
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1s 0.4s forwards;
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 500px;
+    height: 580px;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), transparent);
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes borderGlow {
+    from { opacity: 0.6; }
+    to { opacity: 1; filter: blur(2px); }
+  }
+
+  .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--surface2);
+  clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🔥 IMAGE CORRECTEMENT GÉRÉE */
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* clé pour un rendu portfolio */
+  object-position: center;
+  display: block;
+}
+
+  .photo-initials {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .photo-name-overlay {
+    position: absolute;
+    bottom: 2rem;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: float 4s ease-in-out infinite;
+  }
+  .floating-badge:nth-child(2) {
+    top: -1rem; right: -2rem;
+    animation-delay: 0s;
+  }
+  .floating-badge:nth-child(3) {
+    bottom: 2rem; left: -3rem;
+    animation-delay: 2s;
+    color: var(--accent3);
+    border-color: rgba(245,158,11,0.2);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 6rem 4rem; position: relative; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT / SKILLS */
+  #skills {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .skills-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .skills-intro strong { color: var(--text); font-weight: 500; }
+
+  .skill-category {
+    margin-bottom: 2rem;
+  }
+
+  .skill-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.8rem;
+    margin: 0.2rem;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .skill-tag::before {
+    content: '▸';
+    font-size: 0.5rem;
+    color: var(--accent);
+  }
+
+  /* EXPERIENCE */
+  #experience { max-width: 1200px; margin: 0 auto; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3.5rem 2.5rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 0.35rem;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+    margin-left: -4px;
+  }
+
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-company {
+    font-size: 0.90rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); border-top: 1px solid var(--border); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s, background 0.3s;
+  }
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .project-card:hover { background: var(--surface2); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .project-features li {
+    font-family: 'DM Mono', monospace;
+    font-size:0.9rem;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .project-features li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* LANGUAGES */
+  #languages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .lang-bars { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .lang-item {}
+  .lang-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+  }
+  .lang-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .lang-bar {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s 0.3s;
+  }
+  .lang-fill.animate { transform: scaleX(1); }
+
+  .qualities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .quality-item {
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .quality-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .quality-icon {
+    width: 32px; height: 32px;
+    background: rgba(0,229,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  #contact {
+    text-align: center;
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(0,229,255,0.07) 0%, transparent 60%);
+  }
+
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .contact-title .accent { color: var(--accent); }
+
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size:0.9rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border: 1px solid var(--border);
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateY(100%);
+    transition: transform 0.25s;
+  }
+  .contact-link:hover { color: var(--bg); border-color: var(--accent); }
+  .contact-link:hover::before { transform: translateY(0); }
+  .contact-link span { position: relative; z-index: 1; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.90rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #languages { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* Section wrapper for non-hero sections */
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">AD<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:adjobo433@gmail.com" class="nav-cta">Me contacter</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Disponible · Full Stack Developer</div>
+    <h1 class="hero-name">
+      Azizou<br>
+      <span class="line2">DJOBO</span>
+    </h1>
+    <p class="hero-desc">
+      Développeur Full Stack passionné avec <strong>5 ans d'expérience</strong> dans la conception d'applications web performantes. Je transforme des idées complexes en solutions élégantes, évolutives, centrées sur l'utilisateur.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary"><span>Voir mes projets</span> →</a>
+      <a href="#contact" class="btn-ghost"><span>Me contacter</span></a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Années d'exp.</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Projets majeurs</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Entreprises</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+     
+      <div class="photo-placeholder">
+         <img src="./img.png" alt="Azizou DJOBO">
+      </div>
+      <div class="floating-badge">Full Stack</div>
+      <div class="floating-badge">React · Laravel · FastAPI</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Compétences</div>
+    <h2 class="section-title">Stack technique</h2>
+    <div class="skills-grid">
+      <div>
+        <p class="skills-intro">
+          Maîtrise complète du cycle de développement, du design de l'interface jusqu'à l'architecture back-end. <strong>Polyvalence et rigueur</strong> sur chaque couche technique du projet.
+        </p>
+      </div>
+
+      <div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Front-end</div>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3 / Sass</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">JavaScript ES6+</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Vue.js</span>
+          <span class="skill-tag">Angular</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Base de données</div>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQLite</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Back-end</div>
+          <span class="skill-tag">PHP / Laravel</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">API REST</span>
+          <span class="skill-tag">GraphQL</span>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Formation</div>
+          <span class="skill-tag">Licence Architecture Logiciel</span>
+          <span class="skill-tag">ESGIS · 2018–2020</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Parcours</div>
+    <h2 class="section-title">Expériences professionnelles</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jan 2024 — Fév 2026</div>
+        <div class="timeline-role">Développeur Full Stack</div>
+        <div class="timeline-company">Altech Software · Lomé, Togo</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+          Conception et développement d'applications web complètes. Travail sur des architectures modernes alliant front-end réactif et back-end robuste. Gestion de projets de bout en bout.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Mars 2023 — Déc 2023</div>
+        <div class="timeline-role">Développeur Full Stack</div>
+        <div class="timeline-company">MG Digital · Lomé, Togo</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+          Développement de solutions digitales pour clients variés. Intégration d'APIs, développement de fonctionnalités avancées et optimisation des performances.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Mai 2021 — Fév 2023</div>
+        <div class="timeline-role">Développeur Front-end</div>
+        <div class="timeline-company">eService · Lomé, Togo</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+          Création d'interfaces utilisateur modernes et responsive. Collaboration étroite avec les équipes design et back-end pour livrer des expériences utilisateur de qualité.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Projets personnels</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01 — Gestion commerciale</div>
+      <div class="project-title">Application de gestion commerciale</div>
+      <p class="project-desc">Solution web complète de gestion d'entreprise combinant facturation, gestion de stock et tableaux de bord analytiques en temps réel.</p>
+      <ul class="project-features">
+        <li>Facturation & gestion de stock</li>
+        <li>Tableau de bord statistique temps réel</li>
+        <li>Gestion multi-utilisateurs avec rôles</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02 — Comptabilité</div>
+      <div class="project-title">Application de gestion comptable</div>
+      <p class="project-desc">Plateforme comptable avancée permettant la gestion complète des finances d'une entreprise, des écritures aux rapports automatisés.</p>
+      <ul class="project-features">
+        <li>Journal, grand livre & balance</li>
+        <li>Suivi dépenses, recettes & rapprochements</li>
+        <li>Rapports automatiques (bilan, résultat)</li>
+        <li>Gestion clients, fournisseurs & facturation</li>
+        <li>Dashboard financier temps réel</li>
+        <li>Rôles et permissions utilisateurs</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03 — E-commerce</div>
+      <div class="project-title">Plateforme e-commerce</div>
+      <p class="project-desc">Solution e-commerce complète avec catalogue dynamique, gestion des commandes et système de paiement sécurisé intégré.</p>
+      <ul class="project-features">
+        <li>Catalogue produits dynamique</li>
+        <li>Panier & commandes en ligne</li>
+        <li>Paiement sécurisé</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- LANGUES & QUALITÉS -->
+<section>
+  <div class="section-inner" id="languages">
+    <div>
+      <div class="section-label">Langues</div>
+      <h2 class="section-title">Multilingual</h2>
+      <div class="lang-bars">
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name">Français</span>
+            <span class="lang-level">Natif</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" data-width="1"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name">Anglais</span>
+            <span class="lang-level">Professionnel</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" data-width="0.65"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name">Allemand</span>
+            <span class="lang-level">Notions</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" data-width="0.3"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Savoir-être</div>
+      <h2 class="section-title">Qualités</h2>
+      <div class="qualities-grid">
+        <div class="quality-item">
+          <div class="quality-icon">🔍</div>
+          <span>Esprit d'analyse</span>
+        </div>
+        <div class="quality-item">
+          <div class="quality-icon">⚡</div>
+          <span>Résolution de problèmes</span>
+        </div>
+        <div class="quality-item">
+          <div class="quality-icon">🤝</div>
+          <span>Travail en équipe</span>
+        </div>
+        <div class="quality-item">
+          <div class="quality-icon">💬</div>
+          <span>Communication claire</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-title">
+    Travaillons<br><span class="accent">ensemble.</span>
+  </div>
+  <p class="contact-sub">Disponible pour des missions freelance, collaborations ou emplois à plein temps.</p>
+  <div class="contact-links">
+    <a href="mailto:adjobo433@gmail.com" class="contact-link">
+      <span>✉ adjobo433@gmail.com</span>
+    </a>
+    <a href="tel:+22893165792" class="contact-link">
+      <span>📞 93 16 57 92</span>
+    </a>
+    <a href="#" class="contact-link">
+      <span>📍 Lomé, Togo</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Azizou DJOBO — Développeur Full Stack</span>
+  <span>Lomé, Togo · Disponible pour collaboration</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateFollower() {
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) * 0.12;
+    follower.style.left = fx - 18 + 'px';
+    follower.style.top = fy - 18 + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      follower.style.transform = 'scale(0.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      follower.style.transform = 'scale(1)';
+    });
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        // Animate lang bars
+        entry.target.querySelectorAll('.lang-fill').forEach(bar => {
+          bar.classList.add('animate');
+          bar.style.transform = `scaleX(${bar.dataset.width})`;
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item, .project-card, section').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger project cards
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.15}s`;
+  });
+  document.querySelectorAll('.timeline-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.15}s`;
+  });
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 200) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
